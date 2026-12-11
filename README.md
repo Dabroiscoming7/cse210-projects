@@ -1,10 +1,4 @@
-# cse210-student-template
-Porter Wells
+# CSE 210 Projects
 
-This repository contains the starter code for many different projects. They are arranged as follows:
-
-* `sandbox` - An empty project that you can use to play around with any concepts you like.
-* `csharp-prep` - Starter projects for each of the C# Prep assignments.
-* `prepare` - Starter projects for each of the preparation Learning Activities.
-* `prove` - Starter projects for each of the prove Developer projects.
-* `final` - Starter projects for final project.
+This is a game where the player makes decisions and receives different outcomes
+depending on the player's decisions. When starting the player is given 2 decisions and depending on the result they choose it will open more choices and close more choices, until they get 1 of the endings.
