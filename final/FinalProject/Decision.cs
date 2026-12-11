@@ -21,15 +21,7 @@ class StandardDecision : Decision
 {
     public override List<Choice> GetAvailableChoices(PlayerState state)
     {
-        List<Choice> available = new List<Choice>();
-        foreach (Choice choice in _choices)
-        {
-            if (choice.IsAvailable(state))
-            {
-                available.Add(choice);
-            }
-        }
-        return available;
+        return new List<Choice>(_choices);
     }
 }
 

@@ -40,6 +40,11 @@ class Game
             Decision decision = currentScene.GetDecision();
             List<Choice> choices = decision.GetAvailableChoices(_playerState);
 
+            for (int i = 0; i < choices.Count; i++)
+            {
+                Console.WriteLine($"{i}. {choices[i].GetText()}");
+            }
+
             int choiceIndex = ReadChoice();
             if (choiceIndex >= 0 && choiceIndex < choices.Count)
             {
@@ -47,12 +52,13 @@ class Game
                 choice.Apply(_playerState);
                 currentSceneId = choice.GetDestinationId();
             }
+            Console.WriteLine();
         }
     }
 
     private int ReadChoice()
     {
-        Console.Write("Choose an option (0-indexed): ");
+        Console.Write("Choose an option: ");
         string input = Console.ReadLine();
         if (int.TryParse(input, out int choice))
         {

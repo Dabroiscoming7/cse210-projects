@@ -1,25 +1,47 @@
-class Scene
+using System;
+
+abstract class StoryNode
 {
-    private string _id;
-    private string _text;
-    private Decision _decision;
+    protected string _id;
+    protected string _text;
+
+    public StoryNode(string id, string text)
+    {
+        _id = id;
+        _text = text;
+    }
+
+    public string GetId()
+    {
+        return _id;
+    }
 
     public void Display()
     {
+        Console.WriteLine(_text);
+    }
+}
+
+class Scene : StoryNode
+{
+    private Decision _decision;
+
+    public Scene(string id, string text, Decision decision)
+        : base(id, text)
+    {
+        _decision = decision;
     }
 
     public Decision GetDecision()
     {
-        return null;
+        return _decision;
     }
 }
 
-class Ending
+class Ending : StoryNode
 {
-    private string _id;
-    private string _text;
-
-    public void Display()
+    public Ending(string id, string text)
+        : base(id, text)
     {
     }
 }
